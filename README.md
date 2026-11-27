@@ -17,7 +17,7 @@
   </tr>
 </table>
 
-> Toàn bộ ảnh chụp màn hình và 5 video demo bên dưới được ghi trực tiếp ngày **26/11/2026** từ ứng dụng thật chạy trên **Realme RMX3350** (Android 13, có camera & micro phần cứng), kết hợp **AVD Pixel 6a** (Android 14) cho luồng chat realtime 2 thiết bị và bố cục 2 cột `layout-sw600dp` (`960×660dp`, `sw660dp`).
+> Toàn bộ ảnh chụp màn hình và 5 video demo bên dưới được ghi trực tiếp ngày **26–27/11/2026** từ ứng dụng thật chạy trên **Realme RMX3350** (Android 13, có camera & micro phần cứng), kết hợp **AVD Pixel 6a** (Android 14) cho luồng chat realtime 2 thiết bị và bố cục 2 cột `layout-sw600dp` (`960×660dp`, `sw660dp`).
 
 ---
 
@@ -155,15 +155,18 @@ flowchart LR
 
 <table>
   <tr>
-    <td align="center"><img src="docs/media/screenshots/m5_chat_list.png" width="210" alt="S16 Danh sách tin nhắn"/><br/><sub><b>S16 · Chat Realtime (Socket.IO)</b></sub></td>
-    <td align="center"><img src="docs/media/screenshots/m5_chat_room.png" width="210" alt="S17 Phòng chat"/><br/><sub><b>S17 · Phòng chat 2 thiết bị &amp; lỗi `#fail`</b></sub></td>
-    <td align="center"><img src="docs/media/screenshots/m5_player.png" width="210" alt="S18 Player AIDL"/><br/><sub><b>S18 · Player (`:player` · AIDL bound)</b></sub></td>
-    <td align="center"><img src="docs/media/screenshots/m5_profile.png" width="210" alt="S21 Trang cá nhân"/><br/><sub><b>S21 · Profile (`ViewPager2` + Blur)</b></sub></td>
+    <td align="center"><img src="docs/media/screenshots/m5_chat_list.png" width="220" alt="S16 Danh sách tin nhắn"/><br/><sub><b>S16 · Chat Realtime (Socket.IO)</b></sub></td>
+    <td align="center"><img src="docs/media/screenshots/m5_chat_room.png" width="220" alt="S17 Phòng chat"/><br/><sub><b>S17 · Phòng chat 2 thiết bị &amp; lỗi `#fail`</b></sub></td>
+    <td align="center"><img src="docs/media/screenshots/m5_player.png" width="220" alt="S18 Player AIDL"/><br/><sub><b>S18 · Player (`:player` · AIDL bound)</b></sub></td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/media/screenshots/m5_reminder.png" width="220" alt="S20 Nhắc viết nhật ký"/><br/><sub><b>S20 · Nhắc viết nhật ký (Full-screen)</b></sub></td>
+    <td align="center"><img src="docs/media/screenshots/m5_profile.png" width="220" alt="S21 Trang cá nhân"/><br/><sub><b>S21 · Profile (`ViewPager2` + Blur)</b></sub></td>
     <td align="center"><img src="docs/media/screenshots/m5_settings_dark.png" width="220" alt="S22 Settings Dark Mode"/><br/><sub><b>S22 · Cài đặt (Dark Mode)</b></sub></td>
+  </tr>
+  <tr>
     <td align="center"><img src="docs/media/screenshots/m5_devtools.png" width="220" alt="S23 DevTools"/><br/><sub><b>S23 · Developer Tools (`src/debug/`)</b></sub></td>
-    <td align="center" colspan="2"><img src="docs/media/screenshots/m5_chat_sw600dp.png" width="290" alt="S16+S17 sw600dp 2-pane"/><br/><sub><b>S16 + S17 · Bố cục 2 cột `layout-sw600dp` (Pixel 6a · `960×660dp`)</b></sub></td>
+    <td align="center" colspan="2"><img src="docs/media/screenshots/m5_chat_sw600dp.png" width="440" alt="S16+S17 sw600dp 2-pane"/><br/><sub><b>S16 + S17 · Bố cục 2 cột `layout-sw600dp` (Pixel 6a · `960×660dp`)</b></sub></td>
   </tr>
 </table>
 
@@ -171,190 +174,189 @@ flowchart LR
 
 ## 4. Kết quả nghiệm thu chi tiết theo Tài liệu BA
 
-Đối chiếu trực tiếp toàn bộ tiêu chí trong [MomentBox_Tai-lieu-BA.docx](MomentBox_Tai-lieu-BA.docx) với mã nguồn hiện tại trên nhánh `main` (cập nhật kiểm chứng ngày **26/11/2026**, bản `v1.0.0 (versionCode 12)` sau commit `1f85df9`).
+Đối chiếu trực tiếp toàn bộ tiêu chí trong [MomentBox_Tai-lieu-BA.docx](MomentBox_Tai-lieu-BA.docx) với mã nguồn hiện tại trên nhánh `main` (cập nhật kiểm chứng ngày **30/11/2026**, bản `v1.0.0 (versionCode 12)` sau commit `3d5ff78`).
 
 ### 4.1 Tổng hợp tiến độ 5 Milestone (S01 → S23)
 
 | Milestone | Màn hình | Số tiêu chí BA | Kết quả | Bằng chứng kiểm chứng chính |
 |---|---|---:|---|---|
-| **M1 · Nền tảng & Xác thực** | S01, S02, S03 | 12 / 12 | ✅ **Đạt 100%** | `LoginViewModelRegressionTest`, `DebugLogPrivacyTest`, `MentorRotationAndEdgeCaseTest`, demo RMX3350 & Pixel 6a |
-| **M2 · Bảng tin & Media** | S04, S04b, S05, S06 | 15 / 15 | ✅ **Đạt 100%** | `FeedDummyJsonRegressionTest`, `FeedPostOrderTest`, `comment-retry.cjs`, `MentorRotationAndEdgeCaseTest`, demo RMX3350 |
-| **M3 · Nhật ký cá nhân** | S07, S07b, S08, S09 | 14 / 14 | ✅ **Đạt 100%** | `JournalRegressionTest`, `VoiceAttachmentPlaybackTest`, `JournalVoicePlaybackDeviceTest`, `M3JournalDeviceTest`, Lint `DrawAllocation = 0` |
-| **M4 · Media & Tạo bài** | S10, S11, S12, S13, S14, S15 | 22 / 22 | ✅ **Đạt 100%** | `CreateMediaRegressionTest`, `CreateControlsTest`, `ComposeMediaAdapterTest`, `PostRetryTest`, `post-retry.cjs`, demo RMX3350 |
-| **M5 · Realtime, IPC & Nền** | S16, S17, S18, S19, S20, S21, S22, S22b, S23 | 33 / 33 | ✅ **Đạt 100%** | `ChatPlayerReminderRegressionTest`, `PlayerFocusPolicyTest`, `PlayerQueueTest`, `ReminderSystemEventTest`, `ReminderWriteMoodDeviceTest`, `ReminderNotificationDeviceTest`, `JournalExportCodecTest`, `ProfileOfflineLogoutRegressionTest`, `HistoryLoadingTest`, `M5PlatformContractTest`, Release DEX Audit |
-| **Tổng cộng (Mục 6–12 BA)** | **26 màn hình / biến thể** | **96 / 96** | ✅ **100% Đạt** | **90/90 unit test · 51/51 mock-server test · 0 Lint errors · 0 Release debug symbols · kiểm thử live 2 thiết bị (26/11/2026)** |
+| **M1 · Nền tảng & Xác thực** | S01, S02, S03 | 12 / 12 | ✅ **Đạt 100%** | `LoginViewModelRegressionTest` (6), `DebugLogPrivacyTest` (3), `MentorRotationAndEdgeCaseTest`, đo live `D01–D03`, `K01`, `K02`, `K21`, `K23` trên RMX3350 & Pixel 6a/7a |
+| **M2 · Bảng tin & Media** | S04, S04b, S05, S06 | 15 / 15 | ✅ **Đạt 100%** | `FeedDummyJsonRegressionTest` (4), `FeedPostOrderTest` (1), `PostMediaSelectionTest` (2), `PostDetailViewModelTest` (18), `CommentLikeResponseTest` (3), `CommentCountRepositoryTest` (3), `FeedAdapterMediaTest`, `CommentsAdapterTest`, `PostDetailActivityPaginationTest`, `comment-retry.cjs` |
+| **M3 · Nhật ký cá nhân** | S07, S07b, S08, S09 | 14 / 14 | ✅ **Đạt 100%** | `JournalRegressionTest` (15), `VoiceAttachmentPlaybackTest` (6), `JournalVoicePlaybackDeviceTest`, `M3JournalDeviceTest`, Lint `DrawAllocation = 0` |
+| **M4 · Media & Tạo bài** | S10, S11, S12, S13, S14, S15 | 22 / 22 | ✅ **Đạt 100%** | `CreateMediaRegressionTest` (6), `RecordingServiceDurationTest` (1), `PostRetryTest` (1), `CreateControlsTest`, `ComposeMediaAdapterTest`, `RecordingServiceNotificationTest`, `post-retry.cjs` |
+| **M5 · Realtime, IPC & Nền** | S16, S17, S18, S19, S20, S21, S22, S22b, S23 | 33 / 33 | ✅ **Đạt 100%** | `ChatPlayerReminderRegressionTest` (6), `PcmEnvelopeTest` (3), `PlayerFocusPolicyTest` (2), `PlayerQueueTest` (2), `ProfileAvatarUriPolicyTest` (3), `ProfileOfflineLogoutRegressionTest` (10), `ReminderSystemEventTest` (3), `JournalExportCodecTest` (1), `M5PlatformContractTest`, `HistoryLoadingTest`, Release DEX Audit (`0` debug symbol) |
+| **Tổng cộng (Mục 6–12 BA)** | **26 màn hình / biến thể** | **96 / 96** | ✅ **100% Đạt** | **100/100 unit test (`2.19s`) · 52/52 mock-server test (`18` suite + `34` smoke) · 44 `@Test` thiết bị · 0 Lint errors · 0 Release debug symbols · 30/30 `D01–D30` live** |
 
 ---
 
 ### 4.2 Checklist nghiệm thu chi tiết từng màn hình (S01 → S23)
 
 <details>
-<summary><b>Milestone 1 — S01 Splash, S02 Onboarding, S03 Đăng nhập (12/12 Đạt)</b></summary>
+<summary><b>Milestone 1 — S01 Splash, S02 Onboarding, S03 Đăng nhập (12/12 Đạt · D01–D03, K01–K02, K21, K23)</b></summary>
 
-#### S01 · Splash
-- ✅ **Android 12+ không bị "splash kép"**: Dùng `installSplashScreen()` (`androidx.core:core-splashscreen`) + `values-v31/themes.xml` giữ màn bằng `setKeepOnScreenCondition`.
-- ✅ **Back từ màn tiếp theo không quay lại Splash**: `SplashActivity` gọi `finish()` ngay sau khi điều hướng sang Onboarding / Auth / Main.
-- ✅ **Mất mạng vẫn vào được app trong tối đa 3 giây**: `GET /v1/config` giới hạn timeout 3 giây, lỗi mạng dùng cache gần nhất và đi tiếp.
-- ✅ **Đọc `config` và `prefs` song song**: Thực hiện bằng `async` + `await` đồng thời trong `SplashViewModel`.
+#### S01 · Splash (`D01`, `K01`, `K23`)
+- ✅ **Android 12+ không bị "splash kép"** (`D01`): Dùng `installSplashScreen()` trong [`SplashActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/splash/SplashActivity.kt) kết hợp [`values-v31/themes.xml`](MomentBox_App/app/src/main/res/values-v31/themes.xml) và `setKeepOnScreenCondition` (kiểm chứng trên Realme RMX3350 Android 13 & AVD Pixel 7a API 35).
+- ✅ **Back từ màn tiếp theo không quay lại Splash** (`D01`): [`SplashActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/splash/SplashActivity.kt) gọi `finish()` ngay khi điều hướng sang S02 / S03 / S04; đồng thời chặn vào màn chính bằng hộp thoại *Yêu cầu cập nhật* khi `minSupportedVersionCode > versionCode` (`12`) (`K23`).
+- ✅ **Đọc `config` và `prefs` song song** (`K01`): `async` + `await` đồng thời trong [`SplashViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/splash/SplashViewModel.kt), thời gian giữ Splash tối thiểu `minDurationMs = 800 ms` (spinner chỉ hiện nếu chờ quá `300 ms`). Số đo thực tế Logcat `MomentBoxSplash` trên Realme RMX3350: `prefs = 20 ms`, `config = 121 ms`, tổng thời gian thực `130 ms < 141 ms` tuần tự.
+- ✅ **Mất mạng vẫn vào được app trong tối đa 3 giây** (`K01` lượt 2): Giới hạn `maxDurationMs = 3000 ms` cho `GET /v1/config` và fallback cache cục bộ trong [`ConfigRepository.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/repository/ConfigRepository.kt); khi gỡ `adb reverse` trên Realme, 2 nhánh hoàn tất sau `127 ms` / `162 ms` (tổng `164 ms < 289 ms` tuần tự) và vào thẳng màn đích `≤ 3 s`.
 
-#### S02 · Onboarding
-- ✅ **Dùng `ViewPager` + `PagerAdapter` tự viết** (để so sánh trực tiếp với `ViewPager2` ở S21): Triển khai tại `OnboardingActivity` & `OnboardingPagerAdapter`.
-- ✅ **Indicator chạy theo ngón tay (`positionOffset`)**: Custom view `PageIndicatorView` vẽ bằng Canvas co giãn mượt từ 8dp ↔ 24dp trong `onPageScrolled`.
-- ✅ **Đổi ngôn ngữ vẫn giữ trang đang xem**: Dùng chung dialog ngôn ngữ S22b (`AppCompatDelegate.setApplicationLocales`), bảo toàn vị trí trang sau khi recreate Activity (đã quay chứng minh trong video M1).
-- ✅ **Mở lại app không còn hiện onboarding**: Lưu cờ `onboarding_done = true` vào `SettingsDataStore`.
+#### S02 · Onboarding (`D02`, `K02`)
+- ✅ **Dùng `ViewPager` + `PagerAdapter` tự viết** (`D02`, đối chiếu với `ViewPager2` ở S21): Triển khai 3 trang tại [`OnboardingActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/onboarding/OnboardingActivity.kt) và [`OnboardingPagerAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/onboarding/OnboardingPagerAdapter.kt) ([ảnh `m1_onboarding.png`](docs/media/screenshots/m1_onboarding.png)).
+- ✅ **Indicator chạy theo ngón tay (`positionOffset`)** (`D02`): Custom view [`PageIndicatorView.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/ui/PageIndicatorView.kt) tự vẽ Canvas, nội suy mượt bề rộng viên thuốc từ `8dp ↔ 24dp` theo từng khung `onPageScrolled`.
+- ✅ **Đổi ngôn ngữ vẫn giữ trang đang xem** (`D02`): Dùng chung [`LanguageDialogFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/language/LanguageDialogFragment.kt) (`AppCompatDelegate.setApplicationLocales`), chuyển `Tiếng Việt → English → Tiếng Việt` tại trang 2 vẫn giữ nguyên trang 2 sau khi recreate Activity.
+- ✅ **Bỏ qua hoặc hoàn tất đều không hiện lại S02 ở lần mở sau** (`D02`, `K02`): Lưu cờ `onboarding_done = true` vào [`SettingsDataStore.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/prefs/SettingsDataStore.kt); xác nhận bấm *Bỏ qua* ở trang 1 đi thẳng S03 và lần mở nguội kế tiếp đi thẳng `S01 → S03`.
 
-#### S03 · Đăng nhập
-- ✅ **Sai mật khẩu hiện đúng thông báo theo ngôn ngữ app**: `LanguageInterceptor` gửi `Accept-Language: vi|en|ja` và parse `errorBody()` bằng Gson.
-- ✅ **Bấm Đăng nhập liên tục chỉ gửi một request**: Nút bị vô hiệu hóa khi đang tải + chặn double-submit trong `LoginViewModel`.
-- ✅ **Xoay màn hình không mất dữ liệu đang nhập và trạng thái loading**: Lưu state qua `LoginViewModel` + `SavedStateHandle`, giữ `KEY_PASSWORD_VISIBLE` và đặt `saveEnabled="false"` trên ô mật khẩu (`MentorRotationAndEdgeCaseTest`).
-- ✅ **Unit test `LoginViewModel`**: Kiểm tra đầy đủ validate email/mật khẩu, trạng thái loading/success/error và hành vi DummyJSON trong [`LoginViewModelRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/auth/LoginViewModelRegressionTest.kt).
-
-</details>
-
-<details>
-<summary><b>Milestone 2 — S04, S04b Bảng tin, S05 Chi tiết bài viết, S06 Video Player (15/15 Đạt)</b></summary>
-
-#### S04 · Bảng tin
-- ✅ **Cuộn 200 item mượt, tái sử dụng ViewHolder**: Dùng `ListAdapter` + `DiffUtil` với 7 `viewType` (`STORY_BAR`, `POST_PHOTO`, `POST_VIDEO`, `POST_VOICE`, `POST_TEXT`, `SUGGESTIONS`, `LOADING_FOOTER`) và `PhotoAlbumAdapter` dùng `DiffUtil`.
-- ✅ **Thích chỉ cập nhật nút tim (payload), ảnh không nháy**: Ghi đè `getChangePayload()` và `onBindViewHolder(holder, position, payloads)`.
-- ✅ **Giữ vị trí cuộn ngang của story/gợi ý khi cuộn dọc**: Lưu/khôi phục `LayoutManager.onSaveInstanceState()` và dùng chung `RecycledViewPool`.
-- ✅ **Chuyển tab rồi quay lại giữ vị trí cuộn**: `MainActivity` quản lý 4 tab bằng `supportFragmentManager` (`add/show/hide`) và lưu `KEY_ACTIVE_TAB_TAG` khi xoay màn.
-
-#### S04b · Bảng tin (cuộn xuống)
-- ✅ **Cùng lúc tối đa 1 ExoPlayer và 1 MediaPlayer**: Quản lý tập trung qua `FeedVideoPlayerManager` và `VoicePlayerManager`.
-- ✅ **Video cuộn ra khỏi màn hình thì dừng; quay lại phát tiếp đúng vị trí**: Tính tỉ lệ hiển thị viewport và lưu vị trí phát theo `postId`.
-- ✅ **Bật tiếng video khi giọng nói đang phát → giọng nói dừng**: Xin AudioFocus qua `AndroidPlaybackAudio` / `handleAudioFocus = true`.
-- ✅ **Thoát màn hình không leak player**: Release trong lifecycle callback; chạy trên Realme ghi nhận `0 APPLICATION LEAKS` trên LeakCanary.
-
-#### S05 · Chi tiết bài viết
-- ✅ **Thích/lưu ở S05 hiển thị đúng khi Back về S04**: Đồng bộ qua cùng `FeedRepository` reactive state.
-- ✅ **Có đủ 2 bố cục so sánh (Layout A `NestedScrollView` và Layout B `ConcatAdapter`)**, bản chính dùng `ConcatAdapter` chỉ bind bình luận đang hiển thị.
-- ✅ **Bình luận phân trang 20 item/trang**: Kèm phân trang phản hồi (`item_reply_page.xml`), tôn trọng `allowComments`, chống trùng bình luận khi retry bằng `clientId` (`mock-server/test/comment-retry.cjs`) và `mergeServerPage` / `inFlightParentBaseCounts` chống race condition.
-
-#### S06 · Trình phát video (ngang)
-- ✅ **Xoay màn hình phát tiếp đúng vị trí, đúng tốc độ**: Bảo toàn `position`, `playWhenReady`, `speed` qua ViewModel/`SavedStateHandle`, xử lý `Player.STATE_ENDED` để Replay tức thì và bàn giao vị trí về Feed khi `handleBack()`.
-- ✅ **Phát được cả MP4 và HLS (`.m3u8`)**: Dùng `media3-exoplayer` + `media3-exoplayer-hls`.
-- ✅ **Rút tai nghe hoặc có cuộc gọi thì tạm dừng**: Cấu hình `handleAudioFocus = true` và `setHandleAudioBecomingNoisy(true)`.
-- ✅ **Có `layout-land` riêng, không dùng `configChanges`**: Kiểm chứng tại [`layout-land/activity_video_player.xml`](MomentBox_App/app/src/main/res/layout-land/activity_video_player.xml) và trên Realme (`m2_video_landscape.png`).
+#### S03 · Đăng nhập (`D03`, `K02`, `K21`)
+- ✅ **Sai định dạng báo lỗi inline; sai mật khẩu hiện thông báo theo ngôn ngữ app** (`D03`, `K19`): Validate tại chỗ không phát sinh request khi mật khẩu `< 6` ký tự; [`LanguageInterceptor.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/network/LanguageInterceptor.kt) gắn `Accept-Language: vi|en|ja` và [`SafeApiCall.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/network/SafeApiCall.kt) parse `errorBody()` (`401 INVALID_CREDENTIALS`, kiểm chứng trong [`smoke.js`](mock-server/test/smoke.js)).
+- ✅ **Bấm Đăng nhập liên tục (double-tap) chỉ gửi đúng 1 request** (`K02`): Chặn 2 lớp bằng `btnLogin.isEnabled = false` trong [`AuthActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/auth/AuthActivity.kt) và khóa `loginJob?.isActive` trong [`LoginViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/auth/LoginViewModel.kt) — xác minh trên AVD Pixel 7a chỉ phát sinh **1** socket `POST /v1/auth/login` ([ảnh `m1_login.png`](docs/media/screenshots/m1_login.png)).
+- ✅ **Xoay màn hình giữ nguyên email đang gõ, trạng thái loading và không rò mật khẩu** (`K02`): Quản lý qua [`LoginViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/auth/LoginViewModel.kt) + `SavedStateHandle`, lưu `KEY_PASSWORD_VISIBLE` và đặt `android:saveEnabled="false"` trên ô mật khẩu ([`MentorRotationAndEdgeCaseTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/MentorRotationAndEdgeCaseTest.kt)).
+- ✅ **Unit test `LoginViewModel` & đồng bộ `TokenAuthenticator`** (`K21`): **6/6 PASS** (`0.124s`) trong [`LoginViewModelRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/auth/LoginViewModelRegressionTest.kt) (bao gồm MB Server & DummyJSON); [`TokenAuthenticator.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/network/TokenAuthenticator.kt) khóa đồng bộ để nhiều request `401` song song chỉ gọi `POST /v1/auth/refresh` đúng **1 lần**.
 
 </details>
 
 <details>
-<summary><b>Milestone 3 — S07, S07b Nhật ký, S08 Viết nhật ký, S09 Thống kê (14/14 Đạt)</b></summary>
+<summary><b>Milestone 2 — S04, S04b Bảng tin, S05 Chi tiết bài viết, S06 Video Player (15/15 Đạt · D04–D07, K03–K05, K26)</b></summary>
 
-#### S07 · Nhật ký
-- ✅ **Lịch tính đúng ngày đầu tháng (1/10/2026 là Thứ Năm) và tháng 2 năm nhuận**: `MoodCalendarView` tự vẽ bằng Canvas, kiểm thử bằng `JournalRegressionTest` và `M3JournalDeviceTest`.
-- ✅ **Thêm/sửa/xóa ở S08 thì S07 tự cập nhật**: Quan sát trực tiếp `Flow` từ `JournalDao` (Room).
-- ✅ **Hoàn tác xóa trong 5 giây hoạt động**: Xóa mềm `deleted_at` + Snackbar *Hoàn tác* 5 giây, hết hạn mới xóa thật kèm file đính kèm.
-- ✅ **Chạy lọc/sắp xếp & tìm kiếm bằng SQL (bổ sung `FTS4`)**: Có thể đối chiếu trực tiếp bảng `journal_entries` trên Database Inspector.
+#### S04 · Bảng tin (`D04`, `K03`)
+- ✅ **Cuộn danh sách dài mượt, tái sử dụng ViewHolder & xử lý chuẩn bài mixed-media** (`D04`, `K03`): [`FeedAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/feed/adapter/FeedAdapter.kt) dùng `ListAdapter` + `DiffUtil` với **7 `viewType`** (`STORY_BAR`, `POST_PHOTO`, `POST_VIDEO`, `POST_VOICE`, `POST_TEXT`, `SUGGESTIONS`, `LOADING_FOOTER`), `0` lệnh `notifyDataSetChanged()`, chọn đúng media hiển thị cho bài hỗn hợp ảnh + video/thoại ([`PostMediaSelectionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/feed/PostMediaSelectionTest.kt) **2/2 PASS**, [`FeedAdapterMediaTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/feature/feed/adapter/FeedAdapterMediaTest.kt), [`FeedPostOrderTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/feed/FeedPostOrderTest.kt) **1/1 PASS**, [`FeedDummyJsonRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/feed/FeedDummyJsonRegressionTest.kt) **4/4 PASS**).
+- ✅ **Thích bài chỉ cập nhật nút tim (payload), ảnh không nháy & tự hoàn tác khi lỗi mạng** (`D04`, `K03`): Ghi đè `getChangePayload()` và `onBindViewHolder(holder, position, payloads)` trong [`FeedAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/feed/adapter/FeedAdapter.kt); rollback trạng thái optimistic khi `POST /v1/posts/{id}/like` thất bại ([ảnh `m2_feed.png`](docs/media/screenshots/m2_feed.png)).
+- ✅ **Giữ vị trí cuộn ngang của Story & Gợi ý khi cuộn dọc** (`D04`, `K03`): Lưu/khôi phục `LayoutManager.onSaveInstanceState()` theo từng hàng và chia sẻ chung `RecycledViewPool` cho [`StoriesAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/feed/adapter/StoriesAdapter.kt), [`SuggestionsAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/feed/adapter/SuggestionsAdapter.kt) và [`PhotoAlbumAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/feed/adapter/PhotoAlbumAdapter.kt).
+- ✅ **Chuyển tab rồi quay lại giữ nguyên vị trí cuộn** (`D04`): [`MainActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/MainActivity.kt) điều phối 4 Fragment bằng `supportFragmentManager` (`add/show/hide`) và bảo toàn `KEY_ACTIVE_TAB_TAG` qua xoay màn hình.
 
-#### S07b · Lọc & sắp xếp (BottomSheet)
-- ✅ **Xoay màn hình không mất lựa chọn đang dở**: Lưu trạng thái filter qua `SavedStateHandle` / state restoration (`MentorRotationAndEdgeCaseTest`).
-- ✅ **Số kết quả trên nút Áp dụng khớp số item sau khi áp dụng**: Đếm trước bằng `SELECT COUNT(*)` mỗi khi đổi điều kiện và trả kết quả qua `Fragment Result API`.
-- ✅ **Lọc và sắp xếp chạy hoàn toàn trong SQL**: Truy vấn động trong `JournalDao`, không lọc trên RAM.
+#### S04b · Bảng tin — Media inline (`D05`, `K03`)
+- ✅ **Cùng lúc tối đa 1 `ExoPlayer` và 1 `MediaPlayer`** (`D05`): Quản lý tập trung qua [`FeedVideoPlayerManager.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/media/FeedVideoPlayerManager.kt) và [`VoicePlayerManager.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/media/VoicePlayerManager.kt) (hỗ trợ tua waveform và đổi tốc độ `1x / 1.5x / 2x`).
+- ✅ **Video cuộn khuất khỏi màn hình tự dừng; cuộn quay lại phát tiếp đúng mốc** (`D05`, `K03`): Đo tỉ lệ hiển thị thực trên viewport trong [`FeedFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/feed/FeedFragment.kt), lưu mốc phát theo `postId` và tôn trọng chế độ *Tự động phát video* (`Luôn phát / Chỉ Wi-Fi / Không bao giờ`).
+- ✅ **Bật tiếng video khi bài thoại đang phát → bài thoại tự dừng** (`D05`): Điều phối AudioFocus thống nhất qua [`AndroidPlaybackAudio.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/media/AndroidPlaybackAudio.kt) và `handleAudioFocus = true`.
+- ✅ **Thoát màn hình giải phóng sạch tài nguyên, không leak player**: Thu hồi player theo lifecycle của [`FeedFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/feed/FeedFragment.kt); kiểm chứng thực tế trên Realme RMX3350 đạt **`0 APPLICATION LEAKS`** trên LeakCanary.
 
-#### S08 · Viết nhật ký
-- ✅ **Kill app khi đang viết, mở lại khôi phục được nháp**: Tự lưu nháp JSON (debounce 2s) vào `DataStore`; mở lại hiện hộp thoại *"Khôi phục bản nháp"* (`Bỏ qua` / `Khôi phục`).
-- ✅ **Âm thanh nền lặp liền mạch, không giật khi gõ phím**: `AudioTrack MODE_STREAM` đọc WAV PCM 16-bit 22050Hz theo khối trên `Dispatchers.IO`, hỗ trợ chọn *Tiếng mưa* / *Tiếng biển* và chỉnh âm lượng.
-- ✅ **Entry và attachments lưu trong một `@Transaction`**: Đảm bảo toàn vẹn dữ liệu giữa `journal_entries`, `journal_attachments` và `journal_tags`.
-- ✅ **Xóa ảnh gốc khỏi Gallery thì ảnh đính kèm vẫn xem được**: Copy file ảnh vào `filesDir/journal/` thay vì giữ URI tạm.
+#### S05 · Chi tiết bài viết & Bình luận (`D06`, `K04`, `K26`)
+- ✅ **Thích/lưu ở S05 và thích bình luận gốc/phản hồi đồng bộ tức thì với S04** (`D06`): Chia sẻ reactive state trong [`FeedRepositoryImpl.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/repository/FeedRepositoryImpl.kt), hỗ trợ thả tim cả bình luận phản hồi và đồng bộ tổng số bình luận ([`CommentLikeResponseTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/CommentLikeResponseTest.kt) **3/3 PASS**, [`CommentCountRepositoryTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/CommentCountRepositoryTest.kt) **3/3 PASS**, [`CommentsAdapterTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/feature/postdetail/CommentsAdapterTest.kt), [`PostHeaderAdapterTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/feature/postdetail/PostHeaderAdapterTest.kt)).
+- ✅ **Đủ 2 bố cục so sánh Layout A (`NestedScrollView`) vs Layout B (`ConcatAdapter`)** (`K04`): Chuyển đổi qua `EXTRA_LAYOUT_VERSION=A|B` trên deep link `momentbox://post/{id}` tại [`PostDetailActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/postdetail/PostDetailActivity.kt) ([`activity_post_detail_a.xml`](MomentBox_App/app/src/main/res/layout/activity_post_detail_a.xml) vs [`activity_post_detail_b.xml`](MomentBox_App/app/src/main/res/layout/activity_post_detail_b.xml)); bản mặc định B chỉ bind các bình luận nằm trong khung nhìn ([ảnh `m2_post_detail.png`](docs/media/screenshots/m2_post_detail.png)).
+- ✅ **Phân trang `20` bình luận/trang, phản hồi theo nhánh, khóa bình luận & chống gửi trùng** (`D06`, `K04`, `K26`): Xử lý trong [`PostDetailViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/postdetail/PostDetailViewModel.kt) và [`CommentsAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/postdetail/CommentsAdapter.kt) (`mergeServerPage` chống race condition, tôn trọng `allowComments = false` ở `K26`, idempotent retry bằng `clientId` — kiểm thử bởi [`PostDetailViewModelTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/postdetail/PostDetailViewModelTest.kt) **18/18 PASS**, [`PostDetailActivityPaginationTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/feature/postdetail/PostDetailActivityPaginationTest.kt) và [`comment-retry.cjs`](mock-server/test/comment-retry.cjs)).
 
-#### S09 · Thống kê nhật ký
-- ✅ **Unit test chuỗi ngày (có ngày trống, qua tháng, qua năm)**: Kiểm thử đầy đủ trong [`JournalRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/journal/JournalRegressionTest.kt) với `JournalStatsCalculator` thuần Kotlin.
-- ✅ **Hai biểu đồ tự vẽ bằng Canvas, không dùng thư viện chart**: `DonutChartView` và `LineChartView` (đạt **0 `DrawAllocation`** trong `onDraw()` theo Android Lint).
-- ✅ **Đổi kỳ cập nhật mượt trên `Dispatchers.Default`**: Tối ưu bằng `getStatsSnapshot()` + `requestRevision` tránh ghi đè kết quả bất đồng bộ cũ.
-
-</details>
-
-<details>
-<summary><b>Milestone 4 — S10 Gallery, S11 CameraX, S12 Crop, S13 Editor, S14 Ghi âm, S15 Đăng bài (22/22 Đạt)</b></summary>
-
-#### S10 · Chọn ảnh & video (`MediaStore`)
-- ✅ **Phân nhánh quyền đúng theo API Android (≤ 12, 13, 14+ quyền đầy đủ & chọn một phần)**: Có banner *Quản lý* khi chỉ có `READ_MEDIA_VISUAL_USER_SELECTED`.
-- ✅ **Không dùng thư viện picker bên thứ ba**: Tự truy vấn `ContentResolver` + `MediaStore`, nhóm album bằng `groupBy`.
-- ✅ **Tự làm mới khi có ảnh mới từ Camera hệ thống**: `ContentObserver` bọc `callbackFlow` + `awaitClose { unregister }` trong [`MediaStoreRepository.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/mediastore/MediaStoreRepository.kt).
-- ✅ **Cuộn danh sách ảnh lớn mượt, không OOM**: Phân trang 60 item/lần, Glide thumbnail `override(240)` + `signature(DATE_MODIFIED)`.
-
-#### S11 · Camera (`CameraX`)
-- ✅ **Bộ lọc realtime tái sử dụng Bitmap, không cấp phát mỗi frame**: `RgbaAnalyzer` (`STRATEGY_KEEP_ONLY_LATEST`, `RGBA_8888`, 720p) + `ColorMatrix` (`PhotoFilters`).
-- ✅ **Ảnh chụp ra đúng hướng EXIF và đúng bộ lọc đã chọn**: Đọc EXIF + áp dụng cùng `ColorMatrix` ở độ phân giải đầy đủ.
-- ✅ **Pinch zoom, chạm lấy nét/phơi sáng, có `layout-land` riêng**: `ScaleGestureDetector`, `FocusMeteringAction`, [`layout-land/fragment_camera.xml`](MomentBox_App/app/src/main/res/layout-land/fragment_camera.xml).
-- ✅ **`AudioTrack MODE_STATIC` tạo một lần và `release()` khi rời màn**: [`StaticPcmSound.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/media/StaticPcmSound.kt) nạp `sfx-shutter.wav` / `sfx-tick.wav`, kiểm chứng trên Realme qua `MentorRotationAndEdgeCaseTest#staticPcmSoundLoadsAndPlaysBothSfxAssets`.
-
-#### S12 · Cắt & xoay ảnh
-- ✅ **Ảnh kết quả đúng vùng hiển thị kể cả xoay/lật + khóa tỷ lệ khi kéo cạnh**: `CropMath` dùng ma trận nghịch đảo (`invert`), kiểm chứng thực tế trên Realme (`m4_crop_ratio.png`).
-- ✅ **Ảnh độ phân giải cao (12 MP) không gây OOM**: Đọc `inJustDecodeBounds`, tính `inSampleSize` (cạnh dài ≤ 2048 px) trên `Dispatchers.Default`, quản lý file tạm qua `OwnedImageFiles`.
-- ✅ **`CropOverlayView` giữ trạng thái khi xoay màn hình**: Implement `onSaveInstanceState` / `onRestoreInstanceState`.
-
-#### S13 · Chỉnh sửa ảnh (Sticker, Vẽ, Chữ, Bộ lọc, Điều chỉnh)
-- ✅ **Sticker phóng/xoay 2 ngón không nhảy khi nhấc một ngón**: `StickerCanvasView` theo dõi chính xác `pointerId` trên `ACTION_POINTER_DOWN`/`UP` và tính góc xoay bằng `atan2`.
-- ✅ **Kéo thả từ khay dùng Drag & Drop framework**: `View.startDragAndDrop()` + `OnDragListener` (`ACTION_DRAG_ENTERED`, `ACTION_DROP`).
-- ✅ **Ảnh lưu xong hiện trong Gallery, đúng vị trí các lớp**: `GalleryExporter` xuất JPEG vào `Pictures/MomentBox` (`IS_PENDING` cho API 29+ và `MediaScannerConnection.scanFile` bọc `suspendCoroutine` cho API < 29).
-- ✅ **Undo/Redo đúng thứ tự thao tác (+ đồng bộ thanh SeekBar)**: `EditorHistory` (30 bước) kiểm thử trong [`CreateMediaRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/create/CreateMediaRegressionTest.kt).
-
-#### S14 · Ghi âm
-- ✅ **Tắt màn hình vẫn ghi tiếp; notification hiện đúng thời gian**: `RecordingService` chạy foreground (`foregroundServiceType="microphone"`), đồng bộ trạng thái & biên độ với `RecorderActivity` qua Bound Service.
-- ✅ **Mất AudioFocus tự tạm dừng**: Xin `GAIN_TRANSIENT_EXCLUSIVE`; tự tạm dừng khi có cuộc gọi/âm thanh khác chiếm focus.
-- ✅ **Xoay màn hình hoặc thoát Activity không làm dừng ghi**: Phối hợp mô hình Started + Bound Service và `RecordingRecoveryStore`.
-- ✅ **Chạy đúng trên Android 14+**: Khai báo `FOREGROUND_SERVICE_MICROPHONE`, hiển thị nguồn micro thực tế (`RMX3350`) qua `AudioDeviceCallback`.
-
-#### S15 · Tạo bài viết
-- ✅ **Tiến trình tải lên % thật, hủy được giữa chừng**: `ProgressRequestBody` phát tiến trình byte thật; hủy cancel coroutine/OkHttp call; chống đăng trùng khi retry bằng UUID `clientId` (`PostRetryTest.kt`, `mock-server/test/post-retry.cjs`).
-- ✅ **Thứ tự ảnh gửi lên server khớp thứ tự kéo sắp xếp**: `ComposeMediaAdapter` dùng `DiffUtil` + `ItemTouchHelper` (`ComposeMediaAdapterTest.kt`).
-- ✅ **Bài mới xuất hiện ngay đầu Bảng tin không cần kéo làm mới**: Chèn tức thời vào `FeedRepository` + tùy chọn *Đồng thời lưu vào Nhật ký*.
+#### S06 · Trình phát video toàn màn hình (`D07`, `K05`)
+- ✅ **Xoay màn hình giữ nguyên mốc phát & tốc độ (`1.5x`), bàn giao mượt về Feed** (`D07`): Bảo toàn `position`, `playWhenReady`, `speed` qua [`VideoPlaybackViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/videoplayer/VideoPlaybackViewModel.kt) + `SavedStateHandle`, hỗ trợ double-tap tua `±10 s`, khóa điều khiển, Replay khi `STATE_ENDED` và trả vị trí phát về S04 khi Back ([`VideoPlayerActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/videoplayer/VideoPlayerActivity.kt)).
+- ✅ **Phát chuẩn cả MP4 và HLS (`.m3u8`) kèm phục hồi khi mất mạng** (`K05`): Tích hợp `media3-exoplayer` + `media3-exoplayer-hls` `1.5.1`.
+- ✅ **Rút tai nghe hoặc có cuộc gọi tự động tạm dừng** (`K05`): Bật `handleAudioFocus = true` và `setHandleAudioBecomingNoisy(true)`.
+- ✅ **Có `layout-land` riêng, không dùng `android:configChanges`** (`D07`): Bố cục ngang riêng tại [`layout-land/activity_video_player.xml`](MomentBox_App/app/src/main/res/layout-land/activity_video_player.xml) ([ảnh `m2_video_landscape.png`](docs/media/screenshots/m2_video_landscape.png)).
 
 </details>
 
 <details>
-<summary><b>Milestone 5 — S16–S23 Chat Realtime, Player :player AIDL, Reminder, Profile, Settings, DevTools (33/33 Đạt)</b></summary>
+<summary><b>Milestone 3 — S07, S07b Nhật ký, S08 Viết nhật ký, S09 Thống kê (14/14 Đạt · D08–D12, K06–K08, K22, K24–K25)</b></summary>
 
-#### S16 · Danh sách tin nhắn
-- ✅ **Offline-first**: Mở khi không có mạng vẫn hiển thị danh sách hội thoại từ Room, đồng bộ lại mỗi khi socket kết nối.
-- ✅ **Tin mới lên đầu, badge tăng, không reload cả danh sách**: Cập nhật Room (`updated_at DESC`) + `DiffUtil`.
-- ✅ **Cập nhật online/offline realtime**: Lắng nghe `presence:update` (kiểm thử bởi `mock-server/test/m5-presence-host.cjs`).
-- ✅ **Sự kiện socket bọc `callbackFlow`, gỡ đúng `Emitter.Listener`**: `SocketIoTransport` ánh xạ wrapper để `off()` gỡ chính xác, kèm `generation` fence (`ScopedChatEvent`) chặn rò rỉ dữ liệu liên phiên.
+#### S07 · Nhật ký cá nhân (`D08`, `D11`, `K06`, `K24`)
+- ✅ **Lịch tính đúng thứ đầu tháng (`1/10/2026` là Thứ Năm), năm nhuận, ngày nhiều bài & chặn ngày tương lai** (`D08`, `K06`): [`MoodCalendarView.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/view/MoodCalendarView.kt) tự vẽ Canvas + `onSaveInstanceState`; ngày có ≥ 2 bài lấy màu cảm xúc theo bài mới nhất, chạm ngày trống quá khứ mở S08 đúng ngày đó ([`JournalRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/journal/JournalRegressionTest.kt) **15/15 PASS**, [`M3JournalDeviceTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/M3JournalDeviceTest.kt), [ảnh `m3_journal_calendar.png`](docs/media/screenshots/m3_journal_calendar.png)).
+- ✅ **Thêm/sửa/ghim/xóa cập nhật tức thì qua Room `Flow` hoàn toàn offline** (`D08`, `D11`, `K24`): [`JournalFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/tabs/JournalFragment.kt) và [`JournalViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/JournalViewModel.kt) quan sát reactive stream từ [`JournalDao.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/db/JournalDao.kt) (nhóm bài `is_pinned = 1` luôn ghim trên đầu).
+- ✅ **Hoàn tác xóa trong đúng `5 giây` (`UNDO_MS = 5000L`)** (`D11`): Đánh dấu xóa mềm `deleted_at` + Snackbar *Hoàn tác*; [`JournalDeletionScheduler.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/repository/JournalDeletionScheduler.kt) chỉ xóa cứng bản ghi và tệp đính kèm sau khi hết hạn `5000 ms`.
+- ✅ **Tìm kiếm toàn văn `FTS4` & lọc/sắp xếp bằng SQL** (`D08`, `K06`): Đối chiếu trực tiếp trên Database Inspector với bộ mẫu `BA-M3-demo` (**24 bài / 23 ngày / 5 cảm xúc / 2 ghim / 4 bài ảnh / 3 bài ghi âm / 1 bài có cả hai**).
 
-#### S17 · Phòng chat
-- ✅ **Tin gửi khi mất mạng chuyển `FAILED` sau 5s và gửi lại được cùng `clientId`**: `AckWithTimeout(5000)` + dedupe idempotent (`mock-server/test/m5-send.cjs`, `ChatPlayerReminderRegressionTest.kt`).
-- ✅ **Banner kết nối hiện đúng số lần thử, tự ẩn & bù tin bị lỡ khi reconnect**: `SocketUi` + `SocketPhase` + bù lịch sử qua REST (`HistoryLoadingTest.kt`).
-- ✅ **Bấm thông báo hội thoại đang mở không tạo Activity mới**: `ChatActivity` khai báo `launchMode="singleTop"` + xử lý `onNewIntent`.
-- ✅ **Mở/đóng màn nhiều lần không nhận trùng tin**: Hủy đăng ký collector/listener chuẩn vòng đời.
-- ✅ **Tablet hiển thị 2 cột**: [`layout-sw600dp/fragment_chat.xml`](MomentBox_App/app/src/main/res/layout-sw600dp/fragment_chat.xml) kiểm chứng trực quan trên AVD Pixel 6a chế độ tablet `960×660dp` (`m5_chat_sw600dp.png`).
+#### S07b · Lọc & sắp xếp BottomSheet (`D09`, `K06`)
+- ✅ **Xoay màn hình khi chưa bấm Áp dụng vẫn giữ nguyên lựa chọn** (`K06`): Bảo toàn trạng thái cảm xúc, khoảng ngày, tệp đính kèm và kiểu nhóm trong [`JournalFilterBottomSheetDialogFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/filter/JournalFilterBottomSheetDialogFragment.kt) ([`MentorRotationAndEdgeCaseTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/MentorRotationAndEdgeCaseTest.kt)).
+- ✅ **Số đếm xem trước trên nút `Áp dụng · X kết quả` khớp tuyệt đối số bài thực tế** (`D09`, `K06`): Chạy `SELECT COUNT(*)` trực tiếp trong [`JournalDao.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/db/JournalDao.kt) và trả kết quả qua `Fragment Result API` (trên bộ mẫu 24 bài: *Có ảnh* = **4**, *Có ảnh + Có ghi âm* = **1**).
+- ✅ **Toàn bộ lọc và sắp xếp thực thi trong SQLite/Room**: Không tải toàn bộ bảng lên RAM để lọc thủ công.
 
-#### S18 · Trình phát âm thanh (`PlayerService` + AIDL)
-- ✅ **Chạy process riêng `:player`, kill process chính nhạc vẫn phát**: `android:process=":player"` + `foregroundServiceType="mediaPlayback"`, 5 file `.aidl`, `enforceOwner()` kiểm `Binder.getCallingUid()`, `RemoteCallbackList` + `oneway` callback (`M5PlatformContractTest.kt`).
-- ✅ **Thoát rồi mở lại S18 hiển thị đúng trạng thái**: `PlayerClient` bind ở `onStart` và lấy snapshot qua `getState()`.
-- ✅ **Rút tai nghe / mất AudioFocus tự dừng và phát tiếp đúng chính sách**: `NoisyReceiver` (`RECEIVER_NOT_EXPORTED`) + `PlayerFocusPolicy` + bắt tay `nonce` AudioFocus liên process (`PlayerFocusPolicyTest.kt`, `PlayerQueueTest.kt`).
-- ✅ **Tương thích Android 8 → 14+**: `MediaSession`, `NotificationChannel`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, đồng bộ ngôn ngữ `:player` qua `APP_LOCALES_RECORD_FILE`.
+#### S08 · Viết & sửa nhật ký (`D10`, `D18`, `K07`, `K25`)
+- ✅ **Tự lưu nháp sau `2 giây` dừng gõ & khôi phục sau Process Death** (`D10`, `K07`): Lưu JSON nháp vào [`JournalDataStore.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/prefs/JournalDataStore.kt); khi giết tiến trình (`am kill`) rồi mở lại [`JournalEditorActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/editor/JournalEditorActivity.kt), hộp thoại *Khôi phục bản nháp* trả lại đầy đủ tiêu đề, nội dung, cảm xúc, thẻ và đính kèm (chặn lưu khi bài trống hoặc chưa chọn cảm xúc).
+- ✅ **Âm thanh nền lặp mượt bằng `AudioTrack MODE_STREAM` & phát thử ghi âm chuẩn tiến độ** (`D18`, `K25`): [`AmbientAudioController.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/editor/AmbientAudioController.kt) đọc WAV PCM 16-bit `22050 Hz` theo khối trên `Dispatchers.IO` (*Tiếng mưa* / *Tiếng biển*, tự tắt khi rời S08); phát đính kèm thoại kiểm chứng bởi [`VoiceAttachmentPlaybackTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/journal/VoiceAttachmentPlaybackTest.kt) (**6/6 PASS**) và [`JournalVoicePlaybackDeviceTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/JournalVoicePlaybackDeviceTest.kt) ([ảnh `m3_journal_editor.png`](docs/media/screenshots/m3_journal_editor.png)).
+- ✅ **Lưu nguyên tử trong một `@Transaction`**: Ghi đồng bộ 3 bảng `journal_entries`, `journal_attachments`, `journal_tags` tại [`JournalRepositoryImpl.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/repository/JournalRepositoryImpl.kt).
+- ✅ **Xóa ảnh gốc ngoài Gallery không làm mất ảnh trong Nhật ký** (`K07`): Sao chép tệp vào bộ nhớ riêng `filesDir/journal/` thay vì giữ `content://` URI tạm thời.
 
-#### S19 · Thông báo hệ thống
-- ✅ **Android 13+ xin `POST_NOTIFICATIONS`, không crash khi bị từ chối**: Có màn giải thích (`NotificationPermissionDialog`) và trạng thái fallback rõ ràng.
-- ✅ **Trả lời trực tiếp từ thông báo (Direct Reply) gửi được tin**: `ChatActionReceiver` (`exported="false"`) → `NotificationReplySender` (thử Socket ACK 1.5s → tự động fallback REST `POST v1/conversations/{id}/messages`).
-- ✅ **Bấm thông báo chat khi app bị kill mở đúng hội thoại, Back về Main**: Dựng back stack bằng `TaskStackBuilder` (`Main → Chat`).
+#### S09 · Thống kê nhật ký (`D12`, `K08`)
+- ✅ **Tính chuẩn chuỗi ngày liên tiếp qua ngày trống, giao tháng & giao năm** (`D12`, `K08`): Thuần Kotlin trong [`JournalStatsCalculator.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/stats/JournalStatsCalculator.kt) (nhiều bài/ngày tính 1 ngày chuỗi; kiểm thử **15/15 PASS** trong `0.108s` tại [`JournalRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/journal/JournalRegressionTest.kt)).
+- ✅ **Hai biểu đồ tự vẽ bằng Canvas, đạt `0 DrawAllocation`** (`D12`): [`DonutChartView.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/view/DonutChartView.kt) (chạm từng cung xem số bài & %) và [`LineChartView.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/view/LineChartView.kt) — xác nhận **0** cảnh báo `DrawAllocation` trong báo cáo `:app:lintDebug` ([ảnh `m3_journal_stats.png`](docs/media/screenshots/m3_journal_stats.png)).
+- ✅ **Đổi kỳ Tuần / Tháng / Năm phản hồi `< 300 ms` trên `Dispatchers.Default`** (`K08`): [`JournalStatsViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/journal/stats/JournalStatsViewModel.kt) dùng `getStatsSnapshot()` kết hợp `requestRevision` khử kết quả cũ khi chuyển tab liên tục.
 
-#### S20 · Nhắc viết nhật ký (full-screen)
-- ✅ **Màn khóa hiện full-screen đúng giờ (kèm fallback `INEXACT` nếu thiếu `SCHEDULE_EXACT_ALARM`)**: `ReminderScheduler` tuần tự hóa bằng `Mutex`, `ReminderRingingService` + `ReminderActivity` (`ReminderNotificationDeviceTest.kt`).
-- ✅ **Khởi động lại máy / đổi giờ / đổi múi giờ vẫn giữ lịch**: `ReminderRescheduleReceiver` dùng `goAsync()` (`ReminderSystemEventTest.kt`), đồng thời bảo toàn lịch sau khi đổi ngôn ngữ app.
-- ✅ **`ReminderActivity` không nằm trong Recents và không trộn vào task chính**: `launchMode="singleInstance"`, `excludeFromRecents="true"`, `taskAffinity="${applicationId}.reminder"`.
-- ✅ **Hôm nay đã viết nhật ký thì không nhắc**: Kiểm tra Room trong `ReminderAlarmReceiver` trước khi phát chuông và tự lên lịch ngày kế tiếp.
+</details>
 
-#### S21 · Trang cá nhân
-- ✅ **Dùng `ViewPager2` + `FragmentStateAdapter(this)` (`childFragmentManager`)**: Quản lý vòng đời 3 tab con (*Bài viết*, *Video*, *Đã lưu*) gắn liền vòng đời `ProfileFragment`.
-- ✅ **Đổi avatar cập nhật ngay ở S21 và S04**: Dùng Glide `ObjectKey` bỏ cache cũ sau ACK (`mock-server/test/m5-profile.cjs`).
-- ✅ **Vuốt mượt giữa các tab, mỗi tab giữ vị trí cuộn**: `offscreenPageLimit = 1`, `AppBarLayout` cuộn mượt, `QuarterBlurTransformation` làm mờ ảnh bìa tiết kiệm RAM.
+<details>
+<summary><b>Milestone 4 — S10 Gallery, S11 CameraX, S12 Crop, S13 Editor, S14 Ghi âm, S15 Đăng bài (22/22 Đạt · D13–D18, K09–K12, K26)</b></summary>
 
-#### S22 & S22b · Cài đặt & Chọn ngôn ngữ
-- ✅ **Mọi thiết lập lưu bằng `DataStore`, đọc bằng `Flow`**: Không dùng `runBlocking` trên Main Thread.
-- ✅ **Xóa bộ nhớ đệm ảnh Glide cập nhật dung lượng thực tế**: `ImageCacheRepository` tính & xóa disk cache trên `Dispatchers.IO` + memory cache trên Main.
-- ✅ **Xuất nhật ký JSON parse ngược chuẩn dữ liệu**: `JournalExportCodec` với `ExportInstantAdapter` (ISO-8601 UTC) kiểm thử bởi [`JournalExportCodecTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/settings/JournalExportCodecTest.kt).
-- ✅ **Đăng xuất xong bấm Back không quay lại màn cũ**: `LogoutCoordinator` chạy trên `Application` scope (xoay màn không hủy dở), dọn tuần tự từng bước độc lập (token, socket, upload, recorder, `:player` IPC, reminder, cache scoped theo SHA-256, giữ nhật ký nếu chọn) rồi mở S03 với `CLEAR_TASK` (`ProfileOfflineLogoutRegressionTest.kt`, `logout-config.cjs`).
-- ✅ **Đổi ngôn ngữ (`vi` / `en` / `ja`) áp dụng ngay cả thông báo lỗi server**: `AppCompatDelegate.setApplicationLocales` + `locales_config.xml` + `LanguageInterceptor`.
-- ✅ **Android 13+ đồng bộ Cài đặt hệ thống & định dạng ngày/giờ/số theo locale**: Khai báo `android:localeConfig="@xml/locales_config"` và `bundle { language { enableSplit = false } }`.
+#### S10 · Chọn ảnh & video — `MediaStore` (`D13`, `K09`)
+- ✅ **Phân nhánh quyền chuẩn theo API (≤ 32, 33, 34+ chọn một phần)** (`K09`): [`GalleryFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/gallery/GalleryFragment.kt) hiển thị thanh trạng thái quyền một phần + nút *Quản lý* khi chỉ cấp `READ_MEDIA_VISUAL_USER_SELECTED`.
+- ✅ **Tự viết trên `ContentResolver` + `MediaStore`, giới hạn `10` mục & chặn video `> 60 giây`** (`D13`, `K09`): [`MediaSelection.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/create/MediaSelection.kt) đánh lại số thứ tự tức thì khi bỏ/chọn lại (`maxItems = 10`, video hợp lệ `1..60_000 ms`) ([ảnh `m4_gallery.png`](docs/media/screenshots/m4_gallery.png)).
+- ✅ **Tự làm mới khi chụp thêm ảnh mới**: `ContentObserver` bọc trong `callbackFlow` + `awaitClose { unregisterContentObserver }` tại [`MediaStoreRepository.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/mediastore/MediaStoreRepository.kt).
+- ✅ **Cuộn thư viện `1.000+` ảnh mượt, không OOM** (`K09`): Phân trang `60` mục/lần trong [`GalleryViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/gallery/GalleryViewModel.kt), nạp Glide thumbnail `override(240)` kèm `ObjectKey(DATE_MODIFIED)`.
 
-#### S23 · Developer tools (chỉ bản Debug)
-- ✅ **APK Release không chứa `DevToolsActivity`, `LeakLabActivity`, `LeakCanary`**: Toàn bộ đặt trong `src/debug/` + `debugImplementation`; kiểm toán `app-release-unsigned.apk` (Manifest & 3 file DEX) = **0** symbol debug.
-- ✅ **Giả lập lỗi 401 thấy chuỗi `401 → refresh → retry 200` trong Network Log**: `DebugHeaderInterceptor` + `NetworkLogInterceptor` (ring buffer 100 request) + `TokenAuthenticator`.
-- ✅ **Leak Lab 3 kịch bản (Static Activity, Listener chưa hủy, Handler delay)**: [`LeakLabActivity.kt`](MomentBox_App/app/src/debug/java/com/ntq/training/momentbox/debug/LeakLabActivity.kt) tích hợp LeakCanary để thực hành tìm & phân tích GC root.
+#### S11 · Máy ảnh `CameraX` (`D14`, `K10`)
+- ✅ **Bộ lọc thời gian thực tái sử dụng Bitmap (`≥ 15 fps`), giới hạn quay video `60 giây`** (`D14`, `K10`): [`RgbaAnalyzer.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/camera/RgbaAnalyzer.kt) (`STRATEGY_KEEP_ONLY_LATEST`, `RGBA_8888`, khung `1280×720` / `960×720`) + `ColorMatrix` trong [`PhotoFilters.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/camera/PhotoFilters.kt); quay video đặt `MAX_VIDEO_DURATION_MS = 60_000L` tại [`CameraFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/camera/CameraFragment.kt) ([ảnh `m4_camera_filter.png`](docs/media/screenshots/m4_camera_filter.png)).
+- ✅ **Ảnh chụp giữ chuẩn hướng EXIF và đúng bộ lọc đã chọn** (`D14`): Giải mã hướng EXIF và áp cùng `ColorMatrix` lên ảnh chụp thực thay vì chụp màn hình preview.
+- ✅ **Chạm lấy nét, chụm 2 ngón zoom, hẹn giờ chụp (`3s`/`10s`) & có `layout-land` riêng** (`D14`): `ScaleGestureDetector` + `FocusMeteringAction` + bố cục [`layout-land/fragment_camera.xml`](MomentBox_App/app/src/main/res/layout-land/fragment_camera.xml).
+- ✅ **`AudioTrack MODE_STATIC` nạp 1 lần và `release()` khi rời màn**: [`StaticPcmSound.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/media/StaticPcmSound.kt) phát `sfx-shutter.wav` & `sfx-tick.wav` (kiểm chứng trên thiết bị qua [`MentorRotationAndEdgeCaseTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/MentorRotationAndEdgeCaseTest.kt)).
+
+#### S12 · Cắt & xoay ảnh (`D15`, `K10`)
+- ✅ **Cắt đúng vùng chọn kể cả xoay `90°` / lật ngang & khóa tỷ lệ (`1:1`, `4:5`, `16:9`, `3:4`)** (`D15`): Ánh xạ tọa độ bằng ma trận nghịch đảo (`Matrix.invert`) trong [`CropMath.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/crop/CropMath.kt) và [`CropFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/crop/CropFragment.kt), không sinh viền thừa ([ảnh `m4_crop_ratio.png`](docs/media/screenshots/m4_crop_ratio.png)).
+- ✅ **Xử lý ảnh lớn `12 MP` không OOM** (`K10`): [`OwnedImageFiles.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/media/OwnedImageFiles.kt) đọc `inJustDecodeBounds` trước và tính `inSampleSize` giới hạn cạnh dài `MAX_DECODE_SIDE = 2048 px`.
+- ✅ **`CropOverlayView` giữ nguyên khung cắt khi xoay màn hình** (`K10`): Lưu/khôi phục state trong [`CropOverlayView.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/crop/CropOverlayView.kt) kèm [`layout-land/fragment_crop.xml`](MomentBox_App/app/src/main/res/layout-land/fragment_crop.xml).
+
+#### S13 · Chỉnh sửa ảnh (`D16`, `K10`)
+- ✅ **Phóng to / xoay Sticker 2 ngón không bị nhảy khi nhấc 1 ngón** (`D16`, `K10`): [`StickerCanvasView.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/editor/StickerCanvasView.kt) bám theo `pointerId` trên `ACTION_POINTER_DOWN`/`UP` và tính góc bằng `atan2`.
+- ✅ **Kéo thả Sticker từ khay bằng Android Drag & Drop framework** (`D16`): `View.startDragAndDrop()` + `OnDragListener` trong [`PhotoEditorFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/editor/PhotoEditorFragment.kt) ([`CreateControlsTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/CreateControlsTest.kt)).
+- ✅ **Xuất JPEG vào album `Pictures/MomentBox` đúng vị trí mọi lớp** (`D16`): [`GalleryExporter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/mediastore/GalleryExporter.kt) dùng cờ `IS_PENDING` trên API 29+ và `MediaScannerConnection.scanFile` (`suspendCoroutine`) trên API ≤ 28 ([ảnh `m4_editor_adjust.png`](docs/media/screenshots/m4_editor_adjust.png)).
+- ✅ **Undo / Redo tối đa `30` bước đồng bộ cả nét vẽ, chữ, sticker và thanh SeekBar** (`D16`): [`EditorHistory.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/editor/EditorHistory.kt) chỉ lưu command model gọn nhẹ — kiểm thử **6/6 PASS** trong [`CreateMediaRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/create/CreateMediaRegressionTest.kt).
+
+#### S14 · Ghi âm giọng nói (`D18`, `K11`)
+- ✅ **Khóa màn hình vẫn ghi nền ổn định, thông báo đếm giờ mượt & tự dừng ở `05:00` (`300_000 ms`)** (`D18`, `K11`): [`RecordingService.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/recorder/RecordingService.kt) (`foregroundServiceType="microphone"`) + [`RecorderClock.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/recorder/RecorderClock.kt), chống giật thông báo khi cập nhật biên độ sóng âm ([`RecordingServiceDurationTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/recorder/RecordingServiceDurationTest.kt) **1/1 PASS**, [`RecordingServiceNotificationTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/feature/recorder/RecordingServiceNotificationTest.kt)).
+- ✅ **Mất AudioFocus tự động tạm dừng** (`K11`): Yêu cầu `AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE` và chuyển sang `PAUSED` khi có cuộc gọi hoặc nguồn phát khác chiếm quyền.
+- ✅ **Xoay màn hình hoặc đóng Activity không làm ngắt phiên ghi** (`K11`): Kết hợp Started + Bound Service giữa [`RecorderActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/recorder/RecorderActivity.kt) và [`RecordingRecoveryStore.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/recorder/RecordingRecoveryStore.kt).
+- ✅ **Tương thích Android 14+ & hiển thị tên phần cứng micro thực tế**: Khai báo `FOREGROUND_SERVICE_MICROPHONE` và lắng nghe `AudioDeviceCallback` (nhận diện đúng `RMX3350` trong [ảnh `m4_recorder.png`](docs/media/screenshots/m4_recorder.png)).
+
+#### S15 · Tạo bài viết (`D17`, `K12`, `K26`)
+- ✅ **Tiến trình upload `%` byte thật, hủy giữa chừng sạch dữ liệu & khôi phục nháp** (`K12`): [`ProgressRequestBody.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/network/ProgressRequestBody.kt) + [`PostDraftStore.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/prefs/PostDraftStore.kt); chống nhân bản bài khi mạng chập chờn bằng UUID `clientId` ([`PostRetryTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/PostRetryTest.kt) **1/1 PASS**, [`post-retry.cjs`](mock-server/test/post-retry.cjs)).
+- ✅ **Kéo thả đổi thứ tự ảnh khớp 100% thứ tự hiển thị trên Feed** (`D17`): [`ComposeMediaAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/compose/ComposeMediaAdapter.kt) dùng `DiffUtil` + `ItemTouchHelper` ([`ComposeMediaAdapterTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/feature/compose/ComposeMediaAdapterTest.kt), [ảnh `m4_compose.png`](docs/media/screenshots/m4_compose.png)).
+- ✅ **Chèn ngay đầu Bảng tin, hỗ trợ tắt bình luận & đồng thời lưu vào Nhật ký** (`D17`, `K26`): Xử lý tại [`ComposeFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/compose/ComposeFragment.kt) và [`ComposeViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/compose/ComposeViewModel.kt).
+
+</details>
+
+<details>
+<summary><b>Milestone 5 — S16–S23 Chat Realtime, Player :player AIDL, Reminder, Profile, Settings, DevTools (33/33 Đạt · D19–D30, K13–K22, K24–K25)</b></summary>
+
+#### S16 · Danh sách tin nhắn (`D19`, `K13`, `K24`)
+- ✅ **Offline-first trên Room**: Mở khi mất mạng vẫn đọc được hội thoại từ [`ChatDao.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/data/local/db/ChatDao.kt), tự đồng bộ lại khi [`SocketManager.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/realtime/SocketManager.kt) kết nối (`K24`).
+- ✅ **Tin mới nhảy lên đầu, badge chưa đọc tăng/xóa chuẩn mà không reload cả list** (`D19`): Sắp xếp `updated_at DESC` + `DiffUtil` trong [`ChatAdapter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/ChatAdapter.kt) và [`ChatListViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/ChatListViewModel.kt) ([ảnh `m5_chat_list.png`](docs/media/screenshots/m5_chat_list.png)).
+- ✅ **Cập nhật trạng thái Online / Offline thời gian thực (`< 2 giây`)** (`K13`): Xử lý `presence:update` trong [`ChatPresence.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/ChatPresence.kt), có peer cô lập [`m5-presence-host.cjs`](mock-server/test/m5-presence-host.cjs) để đo độ trễ.
+- ✅ **Sự kiện Socket bọc `callbackFlow`, gỡ đúng listener & chặn rò rỉ phiên**: [`ChatRuntime.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/realtime/ChatRuntime.kt) gắn `generation` fence (`ScopedChatEvent`) đảm bảo gói tin trễ của tài khoản cũ không ghi nhầm vào Room.
+
+#### S17 · Phòng chat hai chiều (`D20`, `D21`, `K13`, `K14`)
+- ✅ **Timeout ACK `5 giây`, báo lỗi `#fail`, gửi lại idempotent cùng `clientId` & vẽ waveform PCM thật** (`D20`, `D21`, `K14`): Xử lý trong [`ChatRoomViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/ChatRoomViewModel.kt), trích xuất biên độ sóng âm `30` cột bằng [`PcmEnvelope.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/media/PcmEnvelope.kt) và chuẩn hóa URL media chéo host (`127.0.0.1` ↔ `10.0.2.2`) khi chat 2 máy ([`ChatPlayerReminderRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/chat/ChatPlayerReminderRegressionTest.kt) **6/6 PASS**, [`PcmEnvelopeTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/core/media/PcmEnvelopeTest.kt) **3/3 PASS**, [`m5-send.cjs`](mock-server/test/m5-send.cjs), [ảnh `m5_chat_room.png`](docs/media/screenshots/m5_chat_room.png)).
+- ✅ **Banner kết nối đếm số lần thử (`SocketTuning`: tối đa `5` lần, backoff `1–5 s`) & lấy bù tin bị lỡ** (`K14`): Đồng bộ qua [`SocketUi.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/SocketUi.kt) và bù lịch sử phân trang cursor không giật vị trí đọc ([`HistoryLoadingTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/HistoryLoadingTest.kt)).
+- ✅ **Mở từ thông báo khi đang đứng sẵn trong phòng không tạo Activity mới**: [`ChatActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/ChatActivity.kt) đặt `launchMode="singleTop"` và nhận lại phòng qua `onNewIntent`.
+- ✅ **Ra/vào phòng nhiều lần hoặc vuốt trái hủy ghi âm nhanh không sinh tin trùng**: Quản lý collector theo `viewLifecycleOwner` trong [`ChatRoomFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/ChatRoomFragment.kt) và [`QuickChatRecorder.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/chat/QuickChatRecorder.kt) (`D20`).
+- ✅ **Giao diện 2 cột tự động trên màn hình rộng `sw600dp`** (`K13`): Triển khai tại [`layout-sw600dp/fragment_chat.xml`](MomentBox_App/app/src/main/res/layout-sw600dp/fragment_chat.xml) và [`layout-sw600dp/activity_chat.xml`](MomentBox_App/app/src/main/res/layout-sw600dp/activity_chat.xml) ([ảnh `m5_chat_sw600dp.png`](docs/media/screenshots/m5_chat_sw600dp.png) ở kích thước `960×660dp`).
+
+#### S18 · Trình phát âm thanh nền `:player` + AIDL (`D22`, `K15`, `K25`)
+- ✅ **Chạy tiến trình độc lập `android:process=":player"`, giết UI chính nhạc vẫn phát** (`D22`, `K15`): Khai báo **5 hợp đồng AIDL** ([`IPlayerService.aidl`](MomentBox_App/app/src/main/aidl/com/ntq/training/momentbox/feature/player/IPlayerService.aidl), [`IPlayerCallback.aidl`](MomentBox_App/app/src/main/aidl/com/ntq/training/momentbox/feature/player/IPlayerCallback.aidl)...), [`PlayerService.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/player/PlayerService.kt) kiểm tra UID bằng `enforceOwner()`, phát sự kiện qua `RemoteCallbackList` + `oneway` callback ([`M5PlatformContractTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/M5PlatformContractTest.kt), [ảnh `m5_player.png`](docs/media/screenshots/m5_player.png)).
+- ✅ **Thoát rồi mở lại S18 đồng bộ tức thì hàng đợi, tốc độ & hẹn giờ tắt** (`D22`, `K15`): [`PlayerActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/player/PlayerActivity.kt) kết nối qua [`PlayerClient.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/player/PlayerClient.kt) lấy `getState()`, hỗ trợ sắp xếp [`PlayerQueue.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/player/PlayerQueue.kt) ([`PlayerQueueTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/player/PlayerQueueTest.kt) **2/2 PASS**) và [`layout-land/activity_player.xml`](MomentBox_App/app/src/main/res/layout-land/activity_player.xml).
+- ✅ **Rút tai nghe / cuộc gọi đến tự dừng và khôi phục đúng chính sách AudioFocus** (`K15`, `K25`): `NoisyReceiver` (`RECEIVER_NOT_EXPORTED`) + [`PlayerFocusPolicy.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/player/PlayerFocusPolicy.kt) + bắt tay `nonce` liên tiến trình tại [`PlayerAudioBridge.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/player/PlayerAudioBridge.kt) ([`PlayerFocusPolicyTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/player/PlayerFocusPolicyTest.kt) **2/2 PASS**).
+- ✅ **Tương thích Android 8 → 16 (API 26–36)**: `MediaSession`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` và đồng bộ ngôn ngữ sang tiến trình `:player`.
+
+#### S19 · Thông báo hệ thống (`D23`, `K16`)
+- ✅ **Đủ 5 kênh thông báo & xử lý chuẩn quyền `POST_NOTIFICATIONS` trên Android 13+** (`K16`): Khởi tạo `playback`, `recording`, `chat`, `upload`, `reminder` trong [`NotificationChannels.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/notification/NotificationChannels.kt) kèm [`NotificationPermissionDialog.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/notification/NotificationPermissionDialog.kt) (từ chối quyền không crash).
+- ✅ **Trả lời trực tiếp (Direct Reply) & nút *Đã đọc* ngay trên thanh thông báo** (`D23`, `K16`): [`ChatActionReceiver.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/notification/ChatActionReceiver.kt) (`exported="false"`) gọi [`NotificationReplySender.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/notification/NotificationReplySender.kt) — ưu tiên Socket ACK trong `1500 ms`, nếu quá hạn tự fallback sang REST `POST /v1/conversations/{id}/messages` cùng `clientId`.
+- ✅ **Chạm thông báo khi app đã tắt mở đúng phòng chat, bấm Back về `MainActivity`** (`D23`, `K16`): Dựng chuỗi điều hướng bằng `TaskStackBuilder` trong [`ChatNotifications.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/notification/ChatNotifications.kt).
+
+#### S20 · Nhắc viết nhật ký toàn màn hình (`D24`, `D25`, `K17`, `K18`)
+- ✅ **Bật sáng màn khóa đúng giờ, chọn emoji điền sẵn cảm xúc & nút *Viết ngay* giữ trống cảm xúc** (`D24`, `K17`, `K18`): [`ReminderScheduler.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/reminder/ReminderScheduler.kt) khóa tuần tự bằng `Mutex` (tự hạ cấp `INEXACT` nếu thiếu `SCHEDULE_EXACT_ALARM` và fallback thông báo chuẩn nếu tắt `canUseFullScreenIntent()` trên Android 14+); kiểm chứng bằng [`ReminderNotificationDeviceTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/ReminderNotificationDeviceTest.kt), [`ReminderWriteMoodDeviceTest.kt`](MomentBox_App/app/src/androidTest/java/com/ntq/training/momentbox/ReminderWriteMoodDeviceTest.kt) và thực nghiệm `D24` ([ảnh `m5_reminder.png`](docs/media/screenshots/m5_reminder.png)).
+- ✅ **Hoãn `10 phút`, bỏ qua hôm nay & khôi phục lịch sau khi khởi động lại máy / đổi múi giờ** (`K17`): [`ReminderRescheduleReceiver.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/reminder/ReminderRescheduleReceiver.kt) xử lý `BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`, `MY_PACKAGE_REPLACED` với `goAsync()` ([`ReminderSystemEventTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/reminder/ReminderSystemEventTest.kt) **3/3 PASS**).
+- ✅ **Không để lại thẻ rác trong Recents**: [`ReminderActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/reminder/ReminderActivity.kt) cấu hình `launchMode="singleInstance"`, `excludeFromRecents="true"` và `taskAffinity` riêng (`K17`).
+- ✅ **Tự động bỏ qua lời nhắc nếu trong ngày đã viết nhật ký** (`D25`): [`ReminderAlarmReceiver.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/reminder/ReminderAlarmReceiver.kt) kiểm tra Room trước khi kích hoạt [`ReminderRingingService.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/reminder/ReminderRingingService.kt) và tự dời lịch sang ngày kế tiếp.
+
+#### S21 · Trang cá nhân (`D26`, `K19`)
+- ✅ **Dùng `ViewPager2` + `FragmentStateAdapter(this)` (`childFragmentManager`) & hỗ trợ deep link `momentbox://user/{id}`** (`D26`): Quản lý 3 tab (*Bài viết*, *Video*, *Đã lưu*) tại [`ProfileFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/tabs/ProfileFragment.kt), [`ProfileActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/profile/ProfileActivity.kt) và [`ProfileLinkActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/profile/ProfileLinkActivity.kt) ([ảnh `m5_profile.png`](docs/media/screenshots/m5_profile.png)).
+- ✅ **Đổi ảnh đại diện cập nhật tức thì trên cả S21 & Bảng tin S04, kiểm chặt URI đầu vào** (`D26`): Bỏ cache cũ bằng Glide `ObjectKey` sau ACK upload, kiểm thử bởi [`ProfileAvatarUriPolicyTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/profile/ProfileAvatarUriPolicyTest.kt) (**3/3 PASS**), [`m5-profile.cjs`](mock-server/test/m5-profile.cjs) và [`m5-following.cjs`](mock-server/test/m5-following.cjs) (`K19`).
+- ✅ **Vuốt mượt giữa 3 tab, giữ vị trí cuộn riêng & làm mờ ảnh bìa nhẹ RAM**: Đặt `offscreenPageLimit = 1` trong [`ProfilePageFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/profile/ProfilePageFragment.kt) và thu nhỏ kích thước trước khi blur bằng [`QuarterBlurTransformation.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/profile/QuarterBlurTransformation.kt).
+
+#### S22 & S22b · Cài đặt, Xuất JSON, Ngôn ngữ & Đăng xuất (`D27`, `D28`, `D30`, `K19`, `K22`)
+- ✅ **Toàn bộ thiết lập lưu bằng `DataStore`, đọc bất đồng bộ qua `Flow`** (`D27`): Triển khai tại [`SettingsActivity.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/settings/SettingsActivity.kt) và [`SettingsViewModel.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/settings/SettingsViewModel.kt) (không gọi `runBlocking` trên Main Thread, [ảnh `m5_settings_dark.png`](docs/media/screenshots/m5_settings_dark.png)).
+- ✅ **Đo & xóa bộ nhớ đệm ảnh Glide cập nhật dung lượng thật** (`K19`): [`ImageCacheRepository.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/settings/ImageCacheRepository.kt) xóa disk cache trên `Dispatchers.IO` và memory cache trên Main.
+- ✅ **Xuất nhật ký ra tệp `momentbox_journal_YYYYMMDD.json` đối chiếu khớp 100% với Room DB** (`D27`, `K22`): [`JournalExportCodec.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/settings/JournalExportCodec.kt) (`ExportInstantAdapter` ISO-8601 UTC) + [`JournalDownloadWriter.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/settings/JournalDownloadWriter.kt) (`MediaStore.Downloads` trên API 29+ / SAF trên API ≤ 28), kiểm thử khứ hồi trong [`JournalExportCodecTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/settings/JournalExportCodecTest.kt) (**1/1 PASS**).
+- ✅ **Đăng xuất nguyên tử trên `Application` scope, Back từ S03 thoát thẳng ra Launcher** (`D30`): [`LogoutCoordinator.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/settings/LogoutCoordinator.kt) thu dọn tuần tự token, socket, upload, ghi âm, `:player` IPC, lịch nhắc, cache theo SHA-256 (giữ nguyên nhật ký nếu chọn) rồi mở S03 với `FLAG_ACTIVITY_CLEAR_TASK` ([`ProfileOfflineLogoutRegressionTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/feature/profile/ProfileOfflineLogoutRegressionTest.kt) **10/10 PASS**, [`logout-config.cjs`](mock-server/test/logout-config.cjs)).
+- ✅ **Đổi ngôn ngữ trực tiếp (`vi` / `en` / `ja`) đồng bộ với Cài đặt hệ thống Android 13+** (`D28`, `K19`): [`LanguageDialogFragment.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/feature/language/LanguageDialogFragment.kt) + [`locales_config.xml`](MomentBox_App/app/src/main/res/xml/locales_config.xml) + `enableSplit = false` trong [`app/build.gradle.kts`](MomentBox_App/app/build.gradle.kts).
+
+#### S23 · Developer tools — Chỉ bản Debug (`D29`, `K20`, `K21`)
+- ✅ **Bản Release sạch tuyệt đối mã Debug (`0` symbol trong Manifest & `3` file DEX)** (`K20`): Cô lập hoàn toàn [`DevToolsActivity.kt`](MomentBox_App/app/src/debug/java/com/ntq/training/momentbox/debug/DevToolsActivity.kt), [`LeakLabActivity.kt`](MomentBox_App/app/src/debug/java/com/ntq/training/momentbox/debug/LeakLabActivity.kt) và [`DebugGlideModule.kt`](MomentBox_App/app/src/debug/java/com/ntq/training/momentbox/debug/DebugGlideModule.kt) trong `src/debug/`; quét thực tế `app-release-unsigned.apk` (`9.86 MiB` / `10.34 MB`, `10,344,092` bytes) ghi nhận **`0`** dấu vết debug/LeakCanary ([ảnh `m5_devtools.png`](docs/media/screenshots/m5_devtools.png)).
+- ✅ **Giả lập 401 quan sát trọn chuỗi `401 → refresh 200 → retry 200` với log đã che token** (`D29`, `K21`): [`DebugHeaderInterceptor.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/network/DebugHeaderInterceptor.kt) + [`NetworkLogInterceptor.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/network/NetworkLogInterceptor.kt) (ring buffer tối đa `MAX_LOGS = 100` request, giới hạn preview JSON `≤ 4 KiB`) + che nhạy cảm bằng [`DebugLogPrivacy.kt`](MomentBox_App/app/src/main/java/com/ntq/training/momentbox/core/network/DebugLogPrivacy.kt) ([`DebugLogPrivacyTest.kt`](MomentBox_App/app/src/test/java/com/ntq/training/momentbox/core/network/DebugLogPrivacyTest.kt) **3/3 PASS**).
+- ✅ **Leak Lab thực hành đủ 3 kịch bản GC root**: *Static Activity*, *Listener chưa hủy* và *Handler delay* trong [`LeakLabActivity.kt`](MomentBox_App/app/src/debug/java/com/ntq/training/momentbox/debug/LeakLabActivity.kt) kèm nút dọn sạch tham chiếu để đối chứng với LeakCanary (`K20`).
 
 </details>
 
@@ -406,7 +408,7 @@ flowchart LR
 |---|---|
 | [`MomentBox_App/`](MomentBox_App/) | Mã nguồn ứng dụng Android (Kotlin + XML + ViewBinding): `app/src/main/java/.../` (`core/`, `data/`, `domain/`, `feature/`), `app/src/main/aidl/` (5 file AIDL cho `:player`), `app/src/debug/` (`DevToolsActivity`, `LeakLabActivity`, `DebugGlideModule`, debug `network_security_config.xml`), `app/src/test/` (Unit tests) và `app/src/androidTest/` (Instrumented tests). |
 | [`mock-server/`](mock-server/) | Backend giả lập miễn phí (Node.js + Express + Socket.IO 4 + Multer + tự sinh file WAV mẫu), kèm bộ test tự động. Xem chi tiết API & Socket events tại [`mock-server/README.md`](mock-server/README.md). |
-| [`docs/media/`](docs/media/) | Bộ 21 ảnh chụp màn hình thật ([`screenshots/`](docs/media/screenshots/)) nhúng trong README này (5 video demo được phát trực tuyến qua YouTube). |
+| [`docs/media/`](docs/media/) | Bộ 22 ảnh chụp màn hình thật ([`screenshots/`](docs/media/screenshots/)) nhúng trong README này (5 video demo được phát trực tuyến qua YouTube). |
 | [`mockups/`](mockups/) | 26 mockup thiết kế chuẩn (720×1560), gồm bản sạch, `annotated/` (đánh số khớp BA), `pairs/` và `boards/` (7 board theo nhóm + `00_Tong-quan.png`). |
 | [`mockup-src/`](mockup-src/) | Mã nguồn HTML tạo bộ mockup (chỉnh `src/*.html` rồi chạy `node render.js` để xuất lại ảnh). |
 | [`MomentBox_Tai-lieu-BA.docx`](MomentBox_Tai-lieu-BA.docx) | Tài liệu đặc tả nghiệp vụ & tiêu chí nghiệm thu bản đầy đủ (S01 → S23). |
@@ -496,16 +498,16 @@ node --test test/comment-retry.cjs test/logout-config.cjs test/m5-following.cjs 
 node test/smoke.js http://127.0.0.1:3000
 ```
 
-### Kết quả kiểm chứng mới nhất (ngày 26/11/2026 · `v1.0.0` / `versionCode 12`)
+### Kết quả kiểm chứng mới nhất (ngày 30/11/2026 · `v1.0.0` / `versionCode 12` · sau `3d5ff78`)
 
 | Hạng mục kiểm chứng | Phạm vi / Thiết bị | Kết quả thực tế |
 |---|---|---|
 | **Android Lint (`:app:lintDebug`)** | Toàn bộ mã nguồn, XML layout & tài nguyên | **0 errors · 40 warnings** (40 cảnh báo 100% là gợi ý nâng phiên bản AGP/SDK/thư viện cố định theo BA: `GradleDependency: 27`, `NewerVersionAvailable: 11`, `OldTargetApi: 1`, `AndroidGradlePluginVersion: 1`; **0** Overdraw / `DrawAllocation` / `NotifyDataSetChanged` / layout / logic) |
-| **Local Unit Tests** | `:app:testDebugUnitTest` (18 file test) | **90 / 90 PASS** (bao gồm `VoiceAttachmentPlaybackTest`, `JournalRegressionTest`, `CreateMediaRegressionTest`, `ReminderSystemEventTest`) |
-| **Instrumentation Tests** | Thiết bị thật **Realme RMX3350** (`src/androidTest/`) | **3 / 3 PASS** cho các ca thiết bị mới bổ sung (`JournalVoicePlaybackDeviceTest`, `ReminderWriteMoodDeviceTest` kiểm chứng `K18`); bộ hồi quy thiết bị trước đó trên RMX3350 đạt **37 / 37 PASS** (tổng 40 ca trong `src/androidTest/`) |
-| **Mock Server Tests** | `node --test` (6 suite) & `node test/smoke.js` | **17 / 17 PASS** + **34 / 34 PASS** (**51 / 51 PASS**) |
-| **Release Security Audit (S23)** | Quét `AndroidManifest.xml` & toàn bộ `classes*.dex` trong `app-release-unsigned.apk` (`10.34 MB`) | **0** dấu vết `DevToolsActivity`, `LeakLabActivity`, `LeakCanary` |
-| **Kiểm thử kịch bản live (M1–M5)** | **Realme RMX3350** (Minh Anh) + **AVD Pixel 6a** (Hà Trang) · phiên `MB1250` | **30 / 30 Đạt** toàn bộ ca demo trực tiếp `D01–D30` (bao gồm hẹn giờ nhắc màn khóa `D24` lúc `14:52:02` và bỏ nhắc `D25` lúc `14:36` tự dời sang ngày hôm sau), thay mới toàn bộ 21 ảnh & 5 video (26/11/2026); 0 crash runtime |
+| **Local Unit Tests** | `:app:testDebugUnitTest` (**22** suite test) | **100 / 100 PASS** trong **`2.19s`** (bao gồm `PostDetailViewModelTest` 18, `JournalRegressionTest` 15, `ProfileOfflineLogoutRegressionTest` 10, `LoginViewModelRegressionTest` 6, `ChatPlayerReminderRegressionTest` 6, `CreateMediaRegressionTest` 6, `VoiceAttachmentPlaybackTest` 6, `PcmEnvelopeTest` 3, `CommentLikeResponseTest` 3, `CommentCountRepositoryTest` 3, `ProfileAvatarUriPolicyTest` 3...) |
+| **Instrumentation Tests** | Thiết bị thật **Realme RMX3350** & AVD (`src/androidTest/`) | **16** file test (**44** phương thức `@Test`), bao gồm `FeedAdapterMediaTest`, `CommentsAdapterTest`, `PostDetailActivityPaginationTest`, `RecordingServiceNotificationTest`, `JournalVoicePlaybackDeviceTest`, `ReminderWriteMoodDeviceTest` (`K18`), `M5PlatformContractTest` |
+| **Mock Server Tests** | `node --test` (6 suite) & `node test/smoke.js` | **18 / 18 PASS** (`13.54s`) + **34 / 34 PASS** (**52 / 52 PASS**) |
+| **Release Security Audit (S23)** | Quét `AndroidManifest.xml` & toàn bộ `3` file `classes*.dex` trong `app-release-unsigned.apk` (`9.86 MiB` / `10.34 MB`, `10,344,092` bytes) | **0** dấu vết `DevToolsActivity`, `LeakLabActivity`, `DebugGlideModule`, `LeakCanary` |
+| **Kiểm thử kịch bản live (M1–M5)** | **Realme RMX3350** (Android 13) + **AVD Pixel 6a / Pixel 7a** (API 34–35) | **30 / 30 Đạt** toàn bộ `D01–D30` + đo thực tế `K01` (`prefs 20ms` / `config 121ms` online, `127ms` / `162ms` offline ≤ 3s), `K02` (**4 / 4 Đạt**, double-tap gửi đúng 1 `POST /v1/auth/login`), bộ 22 ảnh chụp màn hình & 5 video demo; 0 crash runtime |
 
 ---
 
